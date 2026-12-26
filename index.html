@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f17" />
+    <title>Creator OS — All-in-One Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">⚡ <strong>Creator OS</strong> <span class="badge">v1.0 · Free</span></div>
+      <nav class="tabs" id="nav-tabs">
+        <button class="tab active" data-tab="story">🎬 StoryForge</button>
+        <button class="tab" data-tab="router">🤖 AI Router</button>
+        <button class="tab" data-tab="captions">📝 Captions</button>
+        <button class="tab" data-tab="bridge">🚀 CBP Hub</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- TAB 1: STORYFORGE -->
+      <section id="tab-story" class="panel active">
+        <div class="row between wrap">
+          <h2>StoryForge — Scenes & Character Lock</h2>
+          <div class="row gap">
+            <button id="add-scene-btn" class="btn primary">+ Add Scene</button>
+            <button id="reset-demo-btn" class="btn">Load Sample</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <label class="label">Locked Character Description (auto-added to every prompt!)</label>
+          <textarea id="char-lock" rows="2" placeholder="Example: Young Norse warrior in golden leather armor, short beard, blue eyes, cinematic dark rain lighting, 35mm realism"></textarea>
+        </div>
+
+        <div id="scenes-list" class="stack"></div>
+      </section>
+
+      <!-- TAB 2: FREE AI ROUTER -->
+      <section id="tab-router" class="panel">
+        <div class="row between wrap">
+          <div>
+            <h2>Free AI Router — Daily Credit Tracker</h2>
+            <p class="muted" id="router-date"></p>
+          </div>
+          <button id="reset-credits-btn" class="btn">Reset Today's Checks</button>
+        </div>
+        <div class="grid" id="tools-grid"></div>
+      </section>
+
+      <!-- TAB 3: CAPTIONS & UPLOAD KIT -->
+      <section id="tab-captions" class="panel">
+        <h2>Captions (.SRT) & Upload Kit</h2>
+        <div class="two-col">
+          <div class="card stack">
+            <label class="label">Voiceover Script (paste full narration)</label>
+            <textarea id="srt-script" rows="7" placeholder="Two brothers stood on opposite sides of the bridge. Rain poured as thunder lit the sky..."></textarea>
+            <div class="row between wrap">
+              <label class="muted">Seconds per line: <input id="srt-sec" type="number" min="1" max="8" value="3" class="num-input" /></label>
+              <button id="gen-srt-btn" class="btn primary">⬇ Download .SRT</button>
+            </div>
+            <pre id="srt-preview" class="code-preview"></pre>
+          </div>
+
+          <div class="card stack">
+            <label class="label">Video Title</label>
+            <input id="up-title" type="text" placeholder="e.g. Two Brothers Meet in the Storm (AI Short)" />
+            <label class="label">Thumbnail Text (2–4 words)</label>
+            <input id="up-thumb" type="text" placeholder="e.g. HE RETURNED" />
+            <label class="label">Description & Hashtags</label>
+            <textarea id="up-desc" rows="5" placeholder="Write caption + #shorts #aivideo #storytelling"></textarea>
+            <button id="copy-upload-btn" class="btn">📋 Copy Upload Kit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CBP BRIDGE HUB -->
+      <section id="tab-bridge" class="panel">
+        <h2>CBP Bridge & Project Hub</h2>
+        <div class="grid">
+          <div class="card stack">
+            <h3>🚀 Live CBP Bridge</h3>
+            <p class="muted">Paste code → Preview → Approve → Push straight to GitHub.</p>
+            <a class="btn primary link-btn" href="https://gpt-to-github.pages.dev" target="_blank" rel="noopener">Open CBP Bridge ↗</a>
+          </div>
+          <div class="card stack">
+            <h3>🎮 Battle Zone 3D</h3>
+            <p class="muted">Your live 3D test game on Cloudflare.</p>
+            <a class="btn link-btn" href="https://test-repo.olipramod20.workers.dev" target="_blank" rel="noopener">Play Game ↗</a>
+          </div>
+          <div class="card stack">
+            <h3>📋 New-Chat Starter Prompt</h3>
+            <p class="muted">Paste this at the start of any new AI chat so code always matches CBP v1.0.</p>
+            <button id="copy-starter-btn" class="btn primary">Copy Starter Prompt</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast">Copied!</div>
+    <script src="app.js"></script>
+  </body>
+</html>
