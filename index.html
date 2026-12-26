@@ -9,7 +9,7 @@
   </head>
   <body>
     <header class="topbar">
-      <div class="brand">⚡ <strong>Creator OS</strong> <span class="badge">v1.0 · Free</span></div>
+      <div class="brand">⚡ <strong>Creator OS</strong> <span class="badge">v1.1 · Auto-Fill</span></div>
       <nav class="tabs" id="nav-tabs">
         <button class="tab active" data-tab="story">🎬 StoryForge</button>
         <button class="tab" data-tab="router">🤖 AI Router</button>
@@ -19,25 +19,37 @@
     </header>
 
     <main class="container">
-      <!-- TAB 1: STORYFORGE -->
       <section id="tab-story" class="panel active">
         <div class="row between wrap">
           <h2>StoryForge — Scenes & Character Lock</h2>
-          <div class="row gap">
-            <button id="add-scene-btn" class="btn primary">+ Add Scene</button>
-            <button id="reset-demo-btn" class="btn">Load Sample</button>
+          <div class="row gap wrap">
+            <button id="import-story-btn" class="btn primary">📋 Paste Full Story</button>
+            <button id="start-queue-btn" class="btn" style="background:#059669;border-color:#10b981;color:#fff;font-weight:700">▶ Start Queue</button>
+            <button id="add-scene-btn" class="btn">+ Add Scene</button>
+          </div>
+        </div>
+
+        <div id="queue-bar" class="card stack" style="display:none;border-color:#10b981;background:#052e16">
+          <div class="row between wrap">
+            <strong id="queue-step-label">Queue Ready</strong>
+            <button id="queue-close-btn" class="btn danger">✕ Stop</button>
+          </div>
+          <p id="queue-prompt-preview" class="muted"></p>
+          <div class="row gap wrap">
+            <button id="queue-copy-btn" class="btn primary">📋 Copy Prompt</button>
+            <a id="queue-open-link" class="btn" href="#" target="_blank" rel="noopener">Open Tool ↗</a>
+            <button id="queue-next-btn" class="btn" style="background:#10b981;color:#022c22;font-weight:700">Done → Next Step</button>
           </div>
         </div>
 
         <div class="card">
           <label class="label">Locked Character Description (auto-added to every prompt!)</label>
-          <textarea id="char-lock" rows="2" placeholder="Example: Young Norse warrior in golden leather armor, short beard, blue eyes, cinematic dark rain lighting, 35mm realism"></textarea>
+          <textarea id="char-lock" rows="2"></textarea>
         </div>
 
         <div id="scenes-list" class="stack"></div>
       </section>
 
-      <!-- TAB 2: FREE AI ROUTER -->
       <section id="tab-router" class="panel">
         <div class="row between wrap">
           <div>
@@ -49,33 +61,30 @@
         <div class="grid" id="tools-grid"></div>
       </section>
 
-      <!-- TAB 3: CAPTIONS & UPLOAD KIT -->
       <section id="tab-captions" class="panel">
         <h2>Captions (.SRT) & Upload Kit</h2>
         <div class="two-col">
           <div class="card stack">
-            <label class="label">Voiceover Script (paste full narration)</label>
-            <textarea id="srt-script" rows="7" placeholder="Two brothers stood on opposite sides of the bridge. Rain poured as thunder lit the sky..."></textarea>
+            <label class="label">Voiceover Script (auto-filled from StoryForge!)</label>
+            <textarea id="srt-script" rows="7"></textarea>
             <div class="row between wrap">
               <label class="muted">Seconds per line: <input id="srt-sec" type="number" min="1" max="8" value="3" class="num-input" /></label>
               <button id="gen-srt-btn" class="btn primary">⬇ Download .SRT</button>
             </div>
             <pre id="srt-preview" class="code-preview"></pre>
           </div>
-
           <div class="card stack">
             <label class="label">Video Title</label>
-            <input id="up-title" type="text" placeholder="e.g. Two Brothers Meet in the Storm (AI Short)" />
+            <input id="up-title" type="text" />
             <label class="label">Thumbnail Text (2–4 words)</label>
-            <input id="up-thumb" type="text" placeholder="e.g. HE RETURNED" />
+            <input id="up-thumb" type="text" />
             <label class="label">Description & Hashtags</label>
-            <textarea id="up-desc" rows="5" placeholder="Write caption + #shorts #aivideo #storytelling"></textarea>
+            <textarea id="up-desc" rows="5"></textarea>
             <button id="copy-upload-btn" class="btn">📋 Copy Upload Kit</button>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: CBP BRIDGE HUB -->
       <section id="tab-bridge" class="panel">
         <h2>CBP Bridge & Project Hub</h2>
         <div class="grid">
@@ -91,12 +100,23 @@
           </div>
           <div class="card stack">
             <h3>📋 New-Chat Starter Prompt</h3>
-            <p class="muted">Paste this at the start of any new AI chat so code always matches CBP v1.0.</p>
+            <p class="muted">Copy format instructions for any new AI chat.</p>
             <button id="copy-starter-btn" class="btn primary">Copy Starter Prompt</button>
           </div>
         </div>
       </section>
     </main>
+
+    <div id="import-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.85);z-index:50;align-items:center;justify-content:center;padding:16px">
+      <div class="card stack" style="width:min(680px,95vw)">
+        <h3>Paste Full Story Block (Auto-Fills Everything!)</h3>
+        <textarea id="import-text" rows="12" placeholder="Paste CHARACTER:, SCENE:, IMAGE:, VIDEO:, VOICE:, TITLE:, THUMB:, DESC: block here..."></textarea>
+        <div class="row gap" style="justify-content:flex-end">
+          <button id="import-cancel-btn" class="btn">Cancel</button>
+          <button id="import-apply-btn" class="btn primary">⚡ Auto-Fill All Boxes</button>
+        </div>
+      </div>
+    </div>
 
     <div id="toast" class="toast">Copied!</div>
     <script src="app.js"></script>
